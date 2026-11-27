@@ -82,6 +82,72 @@ Before training any model, all **3,568 case records**, **10,237 DICOM metadata r
 
 ---
 
+## Process & System Architecture
+
+The system enforces a strict **two-stage leakage-controlled architecture**: raw medical records are first audited, deduplicated, and partitioned at the participant level before any model or generative pipeline touches the images.
+
+### 1. End-to-End Data Audit & Leakage-Control Pipeline
+
+```mermaid
+flowchart TD
+    RAW["Raw CBIS-DDSM Data (4 Case CSVs: 3,568 rows | dicom_info.csv: 10,237 | meta.csv: 6,775 | raw/jpeg: 10,237)"]
+    MAP["Exact Multi-Factor Mapping (verify_paths.py + verify_image_mapping.py: SeriesUID, StudyUID, BitsAllocated, meta.csv)"]
+    QA["Visual & Pixel Audit (inspect_images.py: Pillow decode, SHA-256, midtone_frac, 6 contact sheets)"]
+    LBL["Label & Conflict Audit (inspect_labels.py: 3-class to binary 0/1, 33 mixed-label physical images flagged)"]
+    LEAK["Leakage Audit (leakage_audit.py: 31 cross-split patients, 71 SHA-256 pairs, 1,566 participant clusters)"]
+    MAN["Verified Manifests (build_manifest.py: 3,568 case rows + 3,032 unique physical images)"]
+    SPL["Participant-Grouped Stratified Splits (create_splits.py, seed=42: 70% Train / 15% Val / 15% Test)"]
+    VAL["Automated Gate (validate_dataset.py: 10/10 integrity & zero-leakage checks)"]
+
+    RAW --> MAP --> QA --> LBL --> LEAK --> MAN --> SPL --> VAL
+```
+
+### 2. Model Training, Calibration & Experimental Comparison Flow (`E1`–`E4`)
+
+```mermaid
+flowchart LR
+    TR["train_unique_images.csv (2,137 real images)"]
+    VA["val_unique_images.csv (454 real images)"]
+    TE["test_unique_images.csv (441 real images - Locked)"]
+
+    PP["Deterministic Preprocessing (LetterboxResizePad 512 + 3ch RGB + ImageNet Norm)"]
+    DL["Leakage-Guarded DataLoader (mammogram_dataset.py)"]
+
+    E1["E1: Real-Only DenseNet-121 (BCEWithLogits + pos_weight=1.2614, AMP fp16)"]
+    E2["E2: Real + Traditional Augmentation (Planned)"]
+    E3["E3: Real + GAN Synthetic (Planned)"]
+    E4["E4: Real + Diffusion Synthetic (Planned)"]
+
+    CKPT["Best Checkpoint (Epoch 15, val_roc_auc=0.7988)"]
+    CAL["Val-Only Threshold Calibration (Youden-J = 0.2959)"]
+    EVAL["Single Locked Test Evaluation + Subgroup Metrics"]
+    CAM["Grad-CAM Explainability (TP / TN / FP / FN panels)"]
+
+    TR --> DL --> PP
+    PP --> E1
+    PP -.-> E2
+    PP -.-> E3
+    PP -.-> E4
+    VA --> DL
+    E1 --> CKPT --> CAL
+    VA --> CAL
+    TE --> EVAL
+    CAL --> EVAL --> CAM
+```
+
+### 3. Architectural Layer Summary
+
+| Stage | Module(s) | Core Responsibility | Output / Guardrail |
+|---|---|---|---|
+| **Path & Metadata Resolution** | [verify_paths.py](src/audit/verify_paths.py), [verify_image_mapping.py](src/audit/verify_image_mapping.py) | Resolves CSV-to-DICOM-to-JPEG mapping and classifies missing `SeriesDescription` rows | `0` unresolved records (`3,568 / 3,568` mapped) |
+| **Pixel & Leakage Auditing** | [inspect_images.py](src/audit/inspect_images.py), [inspect_labels.py](src/audit/inspect_labels.py), [leakage_audit.py](src/audit/leakage_audit.py) | Computes `SHA-256`, pixel stats, label conflicts, and participant Union-Find clusters | Exposes `31` overlapping patients & `29` cross-split duplicates |
+| **Manifests & Splits** | [build_manifest.py](src/preprocessing/build_manifest.py), [create_splits.py](src/preprocessing/create_splits.py), [validate_dataset.py](src/audit/validate_dataset.py) | Deduplicates physical images and enforces `0` participant/hash leakage across splits | `train_unique_images.csv`, `val_unique_images.csv`, `test_unique_images.csv` |
+| **Preprocessing & Dataset** | [mammogram_transforms.py](src/preprocessing/mammogram_transforms.py), [mammogram_dataset.py](src/datasets/mammogram_dataset.py) | Preserves aspect ratio (`512×512` letterbox), refuses `*_cases.csv`, checks file/label validity | No silent image skipping; identical transforms across splits |
+| **Modeling & Training** | [classifiers.py](src/models/classifiers.py), [factory.py](src/models/factory.py), [trainer.py](src/training/trainer.py) | Configurable backbone registry (`DenseNet121`), `pos_weight` BCE, AMP, early stopping | Reproducible checkpointing (`seed=42`) & VRAM-safe training |
+| **Evaluation & Grad-CAM** | [metrics.py](src/evaluation/metrics.py), [evaluator.py](src/evaluation/evaluator.py), [gradcam.py](src/explainability/gradcam.py) | Calibrates threshold strictly on `val`, runs one-shot `test` eval, computes subgroups & CAMs | Prediction CSVs, ROC/PR/CM plots & TP/TN/FP/FN overlays |
+
+---
+
 ## Repository Structure
 
 ```text
