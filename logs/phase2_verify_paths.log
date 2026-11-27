@@ -1,0 +1,2 @@
+2026-11-27 13:41:53,981 | INFO | verify_paths | Loading case CSVs, dicom_info.csv, and meta.csv
+2026-11-27 13:41:54,964 | INFO | verify_paths | Path diagnosis completed: D:\Breast-Cancer-GenAI\data\processed\reports\path_normalization_audit.csv and D:\Breast-Cancer-GenAI\reports\02_path_mapping_diagnosis.md

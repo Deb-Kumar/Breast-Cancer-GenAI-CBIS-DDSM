@@ -1,0 +1,85 @@
+{
+  "environment": {
+    "timestamp": "2026-11-27T09:07:37",
+    "seed": 42,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python_version": "3.14.4",
+    "cpu_count": 16,
+    "ram_total_gb": 7.59,
+    "ram_available_gb": 6.58,
+    "gpu": {
+      "cuda_available": true,
+      "device_index": 0,
+      "device_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "cuda_runtime_version": "12.6",
+      "cudnn_version": 91002,
+      "vram_total_mib": 4095.56,
+      "vram_free_mib": 3292.25,
+      "multi_processor_count": 20
+    },
+    "packages": {
+      "torch": "2.14.1+cu126",
+      "torchvision": "0.29.1+cu126",
+      "pandas": "3.1.1",
+      "numpy": "2.4.6",
+      "pillow": "13.0.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "PyYAML": "6.0.4",
+      "tqdm": "4.70.1",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0"
+    }
+  },
+  "model_params": {
+    "total": 6954881,
+    "trainable": 6954881
+  },
+  "train_pos_weight": 1.2614,
+  "memory_estimate": {
+    "total_params_millions": 6.955,
+    "weights_fp32_mb": 26.53,
+    "gradients_fp32_mb": 26.53,
+    "adamw_states_mb": 53.06,
+    "input_batch_mb": 6.0,
+    "est_peak_vram_mb": 1526.1
+  },
+  "smoke_test": {
+    "device": "cuda",
+    "amp_enabled": true,
+    "train_batches_tested": 2,
+    "train_batch_shapes": [
+      [
+        4,
+        3,
+        512,
+        512
+      ],
+      [
+        4,
+        3,
+        512,
+        512
+      ]
+    ],
+    "train_losses": [
+      0.74523,
+      0.76005
+    ],
+    "val_samples_tested": 4,
+    "peak_vram_allocated_mib": 1407.53,
+    "smoke_test_seconds": 3.042,
+    "all_finite": true
+  },
+  "gradcam_smoke": {
+    "heatmap_shape": [
+      512,
+      512
+    ],
+    "heatmap_min": 0.0,
+    "heatmap_max": 1.0,
+    "sample_prob": 0.4264
+  }
+}

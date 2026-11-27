@@ -1,0 +1,17 @@
+outcome_group,image_id,patient_id,true_label,pred_label,prob_malignant,image_view,laterality,dataset_types,visualization_path
+TP,IMG_a7f65839a32b,P_01730,1,1,0.99986,CC,LEFT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/TP_IMG_a7f65839a32b.png
+TP,IMG_ae2330ff93ab,P_00086,1,1,0.99989,MLO,RIGHT,mass,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/TP_IMG_ae2330ff93ab.png
+TP,IMG_58f3bce5b5c9,P_00283,1,1,0.99938,CC,RIGHT,mass,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/TP_IMG_58f3bce5b5c9.png
+TP,IMG_70aad03c8081,P_01679,1,1,0.99968,MLO,RIGHT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/TP_IMG_70aad03c8081.png
+TN,IMG_b0bba87aec83,P_01030,0,0,0.0,CC,RIGHT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/TN_IMG_b0bba87aec83.png
+TN,IMG_75c27b4b0ecc,P_01577,0,0,0.0,CC,RIGHT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/TN_IMG_75c27b4b0ecc.png
+TN,IMG_ee3e85be990b,P_00183,0,0,1e-05,MLO,RIGHT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/TN_IMG_ee3e85be990b.png
+TN,IMG_c9e512d81943,P_00680,0,0,1e-05,MLO,RIGHT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/TN_IMG_c9e512d81943.png
+FP,IMG_ccb11eacf632,P_02318,0,1,0.99834,CC,RIGHT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/FP_IMG_ccb11eacf632.png
+FP,IMG_bce1ca5532e3,P_01307,0,1,0.99721,MLO,RIGHT,mass,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/FP_IMG_bce1ca5532e3.png
+FP,IMG_c3d048c974b2,P_00257,0,1,0.99314,MLO,RIGHT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/FP_IMG_c3d048c974b2.png
+FP,IMG_5b7ada6bae8f,P_02316,0,1,0.9883,CC,RIGHT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/FP_IMG_5b7ada6bae8f.png
+FN,IMG_70419c626816,P_00648,1,0,0.00011,CC,LEFT,mass,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/FN_IMG_70419c626816.png
+FN,IMG_c00f1ad94889,P_00648,1,0,0.00028,MLO,LEFT,mass,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/FN_IMG_c00f1ad94889.png
+FN,IMG_eda89aa79f02,P_01564,1,0,0.00041,CC,RIGHT,mass,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/FN_IMG_eda89aa79f02.png
+FN,IMG_2d56c201d95a,P_01861,1,0,0.00046,CC,LEFT,calcification,/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/FN_IMG_2d56c201d95a.png

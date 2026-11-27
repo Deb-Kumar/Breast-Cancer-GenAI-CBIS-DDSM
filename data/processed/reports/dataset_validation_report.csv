@@ -1,0 +1,11 @@
+check_id,check_name,passed,observed_value,expected_rule
+CHK_01,Unique case_id & raw CSV row preservation,True,"manifest=3568, unique_case_id=3568, raw=3568","manifest == unique_case_id == raw_csv_rows (3,568)"
+CHK_02,Every accepted image path exists on disk,True,"unique_paths=3103, missing=0",missing == 0 and no null jpeg_path
+CHK_03,Every accepted image opens cleanly with Pillow verify(),True,"verified=3103/3103, errors=0",decode_failures == 0
+CHK_04,"Every accepted image has valid dimensions, L mode, and non-mask/non-blank pixels",True,"invalid_dims=0, binary_or_blank_flags=0",invalid_dims == 0 and binary_or_blank_flags == 0
+CHK_05,"Every accepted record has valid binary_label in {0, 1}",True,"case_labels=[0, 1], null_case=0","binary_label in {0, 1} with 0 nulls"
+CHK_06,No unresolved image mapping silently accepted,True,unresolved=0,unresolved == 0
+CHK_07,Zero participant_id and patient_id overlap across train/val/test,True,"participant_overlaps=0, patient_overlaps=0",overlaps == 0
+CHK_08,Zero duplicate SHA-256 image hashes cross train/val/test splits,True,"cross_split_sha_overlaps=0, unique_split_rows=3032",cross_split_sha_overlaps == 0
+CHK_09,Class distributions preserved and reported across train/val/test,True,"{0: {'test': 282, 'train': 1514, 'val': 315}, 1: {'test': 223, 'train': 1023, 'val': 211}}",All splits non-empty for both classes 0 and 1
+CHK_10,Deterministic reproducibility of leakage-controlled splits (seed=42),True,exact_match=True,exact_match == True

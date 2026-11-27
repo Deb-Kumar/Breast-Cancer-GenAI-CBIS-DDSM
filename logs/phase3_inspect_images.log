@@ -1,0 +1,8 @@
+2026-11-27 13:43:31,191 | INFO | inspect_images | Starting Task 3: Image Visual & Pixel Quality Audit
+2026-11-27 13:45:13,100 | INFO | inspect_images | Saved contact sheet: D:\Breast-Cancer-GenAI\reports\contact_sheets\contact_sheet_explicit_full_mammograms.png (12 images)
+2026-11-27 13:45:14,146 | INFO | inspect_images | Saved contact sheet: D:\Breast-Cancer-GenAI\reports\contact_sheets\contact_sheet_missing_desc_full_candidates.png (12 images)
+2026-11-27 13:45:14,898 | INFO | inspect_images | Saved contact sheet: D:\Breast-Cancer-GenAI\reports\contact_sheets\contact_sheet_missing_desc_roi_masks.png (12 images)
+2026-11-27 13:45:15,057 | INFO | inspect_images | Saved contact sheet: D:\Breast-Cancer-GenAI\reports\contact_sheets\contact_sheet_cropped_images.png (12 images)
+2026-11-27 13:45:15,875 | INFO | inspect_images | Saved contact sheet: D:\Breast-Cancer-GenAI\reports\contact_sheets\contact_sheet_roi_masks.png (12 images)
+2026-11-27 13:45:17,204 | INFO | inspect_images | Saved contact sheet: D:\Breast-Cancer-GenAI\reports\contact_sheets\contact_sheet_anomalies.png (13 images)
+2026-11-27 13:45:17,236 | INFO | inspect_images | Phase 3 image quality audit completed.

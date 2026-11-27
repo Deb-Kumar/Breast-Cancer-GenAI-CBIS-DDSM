@@ -1,0 +1,13 @@
+dataset_key,original_split,dataset_type,pathology,binary_label,case_count
+calc_test,test,calcification,BENIGN,0,130
+calc_test,test,calcification,BENIGN_WITHOUT_CALLBACK,0,67
+calc_test,test,calcification,MALIGNANT,1,129
+calc_train,train,calcification,BENIGN,0,528
+calc_train,train,calcification,BENIGN_WITHOUT_CALLBACK,0,474
+calc_train,train,calcification,MALIGNANT,1,544
+mass_test,test,mass,BENIGN,0,194
+mass_test,test,mass,BENIGN_WITHOUT_CALLBACK,0,37
+mass_test,test,mass,MALIGNANT,1,147
+mass_train,train,mass,BENIGN,0,577
+mass_train,train,mass,BENIGN_WITHOUT_CALLBACK,0,104
+mass_train,train,mass,MALIGNANT,1,637

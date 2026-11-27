@@ -1,0 +1,4 @@
+2026-11-27 13:46:36,055 | INFO | leakage_audit | Starting Task 5: Patient-Level & Participant-Level Leakage Audit
+2026-11-27 13:46:39,185 | INFO | leakage_audit | Leakage audit complete: unique_patients=1566, train_test_overlap=31, cross_split_sha_dups=29
+2026-11-27 13:49:31,369 | INFO | leakage_audit | Starting Task 5: Patient-Level & Participant-Level Leakage Audit
+2026-11-27 13:49:37,959 | INFO | leakage_audit | Leakage audit complete: unique_patients=1566, train_test_overlap=31, cross_split_sha_dups=29

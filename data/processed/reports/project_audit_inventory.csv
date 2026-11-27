@@ -1,0 +1,42 @@
+relative_path,category,size_bytes,modified_at,syntax_status,notes
+calc_test_exact_mapping.csv,root_intermediate_csv,2,2026-11-27T13:33:44,n/a,
+calc_test_image_verification.csv,root_intermediate_csv,49398,2026-11-27T13:32:35,n/a,
+calc_test_patient_image_types.csv,root_intermediate_csv,2638,2026-11-27T13:26:20,n/a,
+data/raw/csv/calc_case_description_test_set.csv,raw_csv,190388,2026-11-27T12:47:57,n/a,
+data/raw/csv/calc_case_description_train_set.csv,raw_csv,925310,2026-11-27T12:47:57,n/a,
+data/raw/csv/dicom_info.csv,raw_csv,6350463,2026-11-27T12:47:57,n/a,
+data/raw/csv/inspect_dataset.py,misplaced_exploratory_script,1110,2026-11-27T13:10:49,valid_syntax,"Exploratory script placed inside raw CSV folder; reads 4 case CSVs and prints shapes, pathology counts, and missingness. Misplaced inside data/raw/csv/."
+data/raw/csv/mass_case_description_test_set.csv,raw_csv,217038,2026-11-27T12:47:57,n/a,
+data/raw/csv/mass_case_description_train_set.csv,raw_csv,772727,2026-11-27T12:47:57,n/a,
+data/raw/csv/meta.csv,raw_csv,1180528,2026-11-27T12:47:57,n/a,
+full_image_candidate_pairs.csv,root_intermediate_csv,236522,2026-11-27T13:29:55,n/a,
+logs/phase1_project_audit.log,other,116,2026-11-27T13:41:52,n/a,
+missing_description_image_dimensions.csv,root_intermediate_csv,92805,2026-11-27T13:25:17,n/a,
+src/__init__.py,other,89,2026-11-27T13:40:17,valid_syntax,
+src/__pycache__/__init__.cpython-314.pyc,other,234,2026-11-27T13:41:51,n/a,
+src/audit/__init__.py,audit_pipeline_script,93,2026-11-27T13:40:26,valid_syntax,
+src/audit/__pycache__/__init__.cpython-314.pyc,audit_pipeline_script,244,2026-11-27T13:41:51,n/a,
+src/audit/__pycache__/audit_project.cpython-314.pyc,audit_pipeline_script,14903,2026-11-27T13:41:51,n/a,
+src/audit/audit_project.py,audit_pipeline_script,12527,2026-11-27T13:41:31,valid_syntax,
+src/audit/verify_image_mapping.py,audit_pipeline_script,25013,2026-11-27T13:41:34,valid_syntax,
+src/audit/verify_paths.py,audit_pipeline_script,8180,2026-11-27T13:41:33,valid_syntax,
+src/check_dataset_integrity.py,legacy_exploratory_script,1503,2026-11-27T13:19:07,valid_syntax,Checks full mammogram JPEGs from dicom_info.csv and tests 1 sample PatientID match.
+src/check_missing_patient_images.py,legacy_exploratory_script,1276,2026-11-27T13:26:11,valid_syntax,Groups calc test patient metadata SeriesDescription counts; saves calc_test_patient_image_types.csv.
+src/inspect_image_types.py,legacy_exploratory_script,1690,2026-11-27T13:25:00,valid_syntax,Saves missing_description_image_dimensions.csv; checks Pillow dimensions only.
+src/inspect_images.py,legacy_exploratory_script,733,2026-11-27T13:13:26,valid_syntax,"Checks dicom_info.csv length, SeriesDescription distribution, and counts JPEG files."
+src/inspect_patient_records.py,legacy_exploratory_script,945,2026-11-27T13:27:21,valid_syntax,Prints dicom_info.csv rows for example patients P_00038 and P_00041.
+src/inspect_unmatched.py,legacy_exploratory_script,1615,2026-11-27T13:22:26,valid_syntax,Checks calc test patients missing explicit full mammogram SeriesDescription.
+src/inspect_unmatched_metadata.py,legacy_exploratory_script,1869,2026-11-27T13:23:47,valid_syntax,Inspects metadata rows for calc test patients lacking explicit full mammograms.
+src/utils/__init__.py,shared_utility_module,82,2026-11-27T13:40:19,valid_syntax,
+src/utils/__pycache__/__init__.cpython-314.pyc,shared_utility_module,233,2026-11-27T13:41:52,n/a,
+src/utils/__pycache__/config.cpython-314.pyc,shared_utility_module,3995,2026-11-27T13:41:52,n/a,
+src/utils/__pycache__/io.cpython-314.pyc,shared_utility_module,9100,2026-11-27T13:41:52,n/a,
+src/utils/__pycache__/path_utils.cpython-314.pyc,shared_utility_module,7694,2026-11-27T13:41:52,n/a,
+src/utils/config.py,shared_utility_module,2718,2026-11-27T13:40:21,valid_syntax,
+src/utils/io.py,shared_utility_module,4783,2026-11-27T13:40:24,valid_syntax,
+src/utils/path_utils.py,shared_utility_module,4633,2026-11-27T13:40:23,valid_syntax,
+src/verify_calc_test_images.py,legacy_exploratory_script,2169,2026-11-27T13:32:25,valid_syntax,Matches calc test CSV folder UID to dicom_info and saves calc_test_image_verification.csv.
+src/verify_csv_mapping.py,legacy_exploratory_script,1845,2026-11-27T13:20:25,valid_syntax,Maps cases ONLY by patient_id to any full mammogram of that patient; cannot verify exact case-to-image mapping.
+src/verify_csv_uid_mapping.py,legacy_exploratory_script,1635,2026-11-27T13:31:06,valid_syntax,Matches folder UID from CSV image file path against dicom_info image_path folder UID.
+src/verify_exact_dicom_mapping.py,legacy_exploratory_script,2552,2026-11-27T13:33:29,valid_syntax,Returns 0 exact matches because it splits on 'CBIS-DDSM/dicom/' and compares <CaseFolder>/<StudyUID>/<SeriesUID>/000000.dcm against <SeriesUID>/<1-xxx>.dcm. Writes empty 2-byte calc_test_exact_mapping.csv.
+src/verify_full_image_candidates.py,legacy_exploratory_script,1563,2026-11-27T13:29:41,valid_syntax,"Finds missing-description rows sharing folder UID with cropped images; actually finds 320 ROI mask pairs (8-bit masks), NOT full mammograms! Saves full_image_candidate_pairs.csv (misleading filename)."

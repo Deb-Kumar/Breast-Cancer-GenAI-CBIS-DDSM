@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-11-27T10:06:46",
+  "seed": 42,
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python_version": "3.14.4",
+  "cpu_count": 16,
+  "ram_total_gb": 7.59,
+  "ram_available_gb": 6.54,
+  "gpu": {
+    "cuda_available": true,
+    "device_index": 0,
+    "device_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+    "cuda_runtime_version": "12.6",
+    "cudnn_version": 91002,
+    "vram_total_mib": 4095.56,
+    "vram_free_mib": 3292.25,
+    "multi_processor_count": 20
+  },
+  "packages": {
+    "torch": "2.14.1+cu126",
+    "torchvision": "0.29.1+cu126",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "PyYAML": "6.0.4",
+    "tqdm": "4.70.1",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0"
+  }
+}

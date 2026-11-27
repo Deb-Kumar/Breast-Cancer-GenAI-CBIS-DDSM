@@ -1,0 +1,19 @@
+# Verified dependencies for CBIS-DDSM audit, validation, and Phase 2 (E1) classification
+# Tested on Python 3.14.6 (Windows)
+pandas==3.0.5
+numpy==2.4.6
+pillow==12.3.0
+scikit-learn==1.9.0
+scipy==1.18.0
+matplotlib==3.11.1
+seaborn==0.13.2
+PyYAML==6.0.3
+psutil==7.2.2
+tqdm==4.70.0
+pytest==9.1.1
+
+# PyTorch: Standard PyPI wheel works under Windows 11 Smart App Control (CPU fallback).
+# Note: Windows CUDA wheels (+cu126) are blocked on this host by Windows Application Control [WinError 4551].
+# For GPU acceleration on RTX 3050, run inside WSL2 (Ubuntu) with CUDA wheels or adjust Windows SAC policy.
+torch==2.12.1
+torchvision==0.27.1

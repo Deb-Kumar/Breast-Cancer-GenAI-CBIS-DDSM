@@ -1,0 +1,2 @@
+2026-11-27 13:49:38,467 | INFO | build_manifest | Starting Task 6: Building Reliable CBIS-DDSM Manifests
+2026-11-27 13:49:40,572 | INFO | build_manifest | Manifests built: case_rows=3568, unique_images=3032

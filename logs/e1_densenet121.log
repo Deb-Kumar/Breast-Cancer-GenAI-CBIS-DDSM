@@ -1,0 +1,35 @@
+2026-11-27 14:19:32,380 | INFO | e1_baseline | Hardware=cpu | GPU=CPU | RAM_free=1.27GB | Model=densenet121 (6954881 params) | pos_weight=1.2614
+2026-11-27 14:19:52,575 | INFO | e1_baseline | Smoke test PASSED: {"device": "cpu", "amp_enabled": false, "train_batches_tested": 2, "train_batch_shapes": [[8, 3, 512, 512], [8, 3, 512, 512]], "train_losses": [0.78262, 0.83282], "val_samples_tested": 8, "peak_vram_allocated_mib": 0.0, "smoke_test_seconds": 19.004, "all_finite": true}
+2026-11-27 09:03:46,161 | INFO | e1_baseline | Hardware=cuda | GPU=NVIDIA GeForce RTX 3050 4GB Laptop GPU | RAM_free=6.62GB | Model=densenet121 (6954881 params) | pos_weight=1.2614
+2026-11-27 09:03:52,293 | INFO | e1_baseline | Smoke test PASSED: {"device": "cuda", "amp_enabled": true, "train_batches_tested": 2, "train_batch_shapes": [[8, 3, 512, 512], [8, 3, 512, 512]], "train_losses": [0.7948, 0.78595], "val_samples_tested": 8, "peak_vram_allocated_mib": 2731.28, "smoke_test_seconds": 5.04, "all_finite": true}
+2026-11-27 09:07:43,695 | INFO | e1_baseline | Hardware=cuda | GPU=NVIDIA GeForce RTX 3050 4GB Laptop GPU | RAM_free=6.58GB | Model=densenet121 (6954881 params) | pos_weight=1.2614
+2026-11-27 09:07:47,341 | INFO | e1_baseline | Smoke test PASSED: {"device": "cuda", "amp_enabled": true, "train_batches_tested": 2, "train_batch_shapes": [[4, 3, 512, 512], [4, 3, 512, 512]], "train_losses": [0.74523, 0.76005], "val_samples_tested": 4, "peak_vram_allocated_mib": 1407.53, "smoke_test_seconds": 3.042, "all_finite": true}
+2026-11-27 09:08:12,541 | INFO | e1_baseline | Building deterministic 512x512 letterbox cache at /mnt/d/Breast-Cancer-GenAI/data/processed/cache/letterbox_512
+2026-11-27 09:09:11,787 | INFO | e1_baseline | Cache stats: {'total': 2591, 'already_cached': 0, 'created': 2591}
+2026-11-27 09:09:11,918 | INFO | e1_baseline | Hardware=cuda | GPU=NVIDIA GeForce RTX 3050 4GB Laptop GPU | RAM_free=6.62GB | Model=densenet121 (6954881 params) | pos_weight=1.2614
+2026-11-27 09:11:40,085 | INFO | e1_baseline | Epoch 01/20 | train_loss=0.7319 | val_loss=0.6975 | val_roc_auc=0.7464 | val_pr_auc=0.6864 | val_f1@0.5=0.6691 | 148.0s
+2026-11-27 09:14:08,469 | INFO | e1_baseline | Epoch 02/20 | train_loss=0.6669 | val_loss=0.7530 | val_roc_auc=0.7285 | val_pr_auc=0.6509 | val_f1@0.5=0.5000 | 148.0s
+2026-11-27 09:16:35,510 | INFO | e1_baseline | Epoch 03/20 | train_loss=0.6481 | val_loss=0.6446 | val_roc_auc=0.7658 | val_pr_auc=0.7202 | val_f1@0.5=0.6667 | 147.0s
+2026-11-27 09:19:09,026 | INFO | e1_baseline | Epoch 04/20 | train_loss=0.5793 | val_loss=0.6258 | val_roc_auc=0.7897 | val_pr_auc=0.7304 | val_f1@0.5=0.6948 | 153.2s
+2026-11-27 09:21:37,814 | INFO | e1_baseline | Epoch 05/20 | train_loss=0.5672 | val_loss=0.6432 | val_roc_auc=0.7910 | val_pr_auc=0.7318 | val_f1@0.5=0.6735 | 148.4s
+2026-11-27 09:24:12,496 | INFO | e1_baseline | Epoch 06/20 | train_loss=0.4973 | val_loss=0.6676 | val_roc_auc=0.7870 | val_pr_auc=0.7296 | val_f1@0.5=0.6837 | 154.2s
+2026-11-27 09:26:45,708 | INFO | e1_baseline | Epoch 07/20 | train_loss=0.4382 | val_loss=0.7728 | val_roc_auc=0.7711 | val_pr_auc=0.6979 | val_f1@0.5=0.6875 | 153.2s
+2026-11-27 09:29:20,332 | INFO | e1_baseline | Epoch 08/20 | train_loss=0.3538 | val_loss=0.7186 | val_roc_auc=0.7923 | val_pr_auc=0.7398 | val_f1@0.5=0.6808 | 154.6s
+2026-11-27 09:31:50,625 | INFO | e1_baseline | Epoch 09/20 | train_loss=0.3077 | val_loss=0.8290 | val_roc_auc=0.7811 | val_pr_auc=0.7256 | val_f1@0.5=0.6504 | 150.0s
+2026-11-27 09:34:19,261 | INFO | e1_baseline | Epoch 10/20 | train_loss=0.2498 | val_loss=0.8796 | val_roc_auc=0.7722 | val_pr_auc=0.7082 | val_f1@0.5=0.6907 | 148.6s
+2026-11-27 09:36:47,975 | INFO | e1_baseline | Epoch 11/20 | train_loss=0.2180 | val_loss=0.8982 | val_roc_auc=0.7666 | val_pr_auc=0.7163 | val_f1@0.5=0.6634 | 148.7s
+2026-11-27 09:39:16,482 | INFO | e1_baseline | Epoch 12/20 | train_loss=0.1778 | val_loss=0.8827 | val_roc_auc=0.7922 | val_pr_auc=0.7454 | val_f1@0.5=0.6735 | 148.5s
+2026-11-27 09:41:45,070 | INFO | e1_baseline | Epoch 13/20 | train_loss=0.1717 | val_loss=0.8805 | val_roc_auc=0.7979 | val_pr_auc=0.7516 | val_f1@0.5=0.6815 | 148.6s
+2026-11-27 09:44:13,597 | INFO | e1_baseline | Epoch 14/20 | train_loss=0.1618 | val_loss=0.8949 | val_roc_auc=0.7938 | val_pr_auc=0.7617 | val_f1@0.5=0.6684 | 148.1s
+2026-11-27 09:46:41,563 | INFO | e1_baseline | Epoch 15/20 | train_loss=0.1111 | val_loss=0.9010 | val_roc_auc=0.7988 | val_pr_auc=0.7671 | val_f1@0.5=0.6649 | 148.0s
+2026-11-27 09:55:09,265 | INFO | e1_baseline | Epoch 16/20 | train_loss=0.0895 | val_loss=0.9650 | val_roc_auc=0.7811 | val_pr_auc=0.7458 | val_f1@0.5=0.6578 | 153.8s
+2026-11-27 09:57:34,277 | INFO | e1_baseline | Epoch 17/20 | train_loss=0.0897 | val_loss=0.9659 | val_roc_auc=0.7889 | val_pr_auc=0.7407 | val_f1@0.5=0.6819 | 145.0s
+2026-11-27 10:00:05,309 | INFO | e1_baseline | Epoch 18/20 | train_loss=0.0655 | val_loss=0.9034 | val_roc_auc=0.7923 | val_pr_auc=0.7539 | val_f1@0.5=0.6785 | 151.0s
+2026-11-27 10:02:39,127 | INFO | e1_baseline | Epoch 19/20 | train_loss=0.0775 | val_loss=0.9734 | val_roc_auc=0.7878 | val_pr_auc=0.7432 | val_f1@0.5=0.6737 | 153.8s
+2026-11-27 10:05:26,778 | INFO | e1_baseline | Epoch 20/20 | train_loss=0.0810 | val_loss=0.9453 | val_roc_auc=0.7940 | val_pr_auc=0.7580 | val_f1@0.5=0.6650 | 167.6s
+2026-11-27 10:05:26,780 | INFO | e1_baseline | Early stopping triggered at epoch 20 (best epoch=15, best roc_auc=0.7988)
+2026-11-27 10:05:55,652 | INFO | e1_baseline | Training + validation complete. Test set remains untouched.
+2026-11-27 10:06:59,839 | INFO | e1_baseline | Building deterministic 512x512 letterbox cache at /mnt/d/Breast-Cancer-GenAI/data/processed/cache/letterbox_512
+2026-11-27 10:07:23,426 | INFO | e1_baseline | Cache stats: {'total': 3032, 'already_cached': 2591, 'created': 441}
+2026-11-27 10:07:23,652 | INFO | e1_baseline | Hardware=cuda | GPU=NVIDIA GeForce RTX 3050 4GB Laptop GPU | RAM_free=6.54GB | Model=densenet121 (6954881 params) | pos_weight=1.2614
+2026-11-27 10:07:51,592 | INFO | e1_baseline | Final Test Evaluation complete (locked threshold=0.2959): ROC-AUC=0.7662 | PR-AUC=0.7458 | GradCAM=/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/gradcam/test/gradcam_summary.csv

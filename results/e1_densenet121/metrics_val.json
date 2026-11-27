@@ -1,0 +1,46 @@
+{
+  "split": "val",
+  "decision_threshold": 0.2958984375,
+  "threshold_strategy": "youden_j",
+  "metrics_at_chosen_threshold": {
+    "n_samples": 454,
+    "n_pos": 199,
+    "n_neg": 255,
+    "threshold": 0.2958984375,
+    "accuracy": 0.7268722466960352,
+    "precision": 0.676056338028169,
+    "recall_sensitivity": 0.7236180904522613,
+    "specificity": 0.7294117647058823,
+    "f1": 0.6990291262135923,
+    "roc_auc": 0.798817617499261,
+    "pr_auc": 0.7671454239336506,
+    "tn": 186,
+    "fp": 69,
+    "fn": 55,
+    "tp": 144
+  },
+  "metrics_at_0_5": {
+    "n_samples": 454,
+    "n_pos": 199,
+    "n_neg": 255,
+    "threshold": 0.5,
+    "accuracy": 0.7202643171806168,
+    "precision": 0.7,
+    "recall_sensitivity": 0.6331658291457286,
+    "specificity": 0.788235294117647,
+    "f1": 0.6649076517150396,
+    "roc_auc": 0.798817617499261,
+    "pr_auc": 0.7671454239336506,
+    "tn": 201,
+    "fp": 54,
+    "fn": 73,
+    "tp": 126
+  },
+  "predictions_csv": "/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/predictions_val.csv",
+  "subgroups_csv": "/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/subgroups_val.csv",
+  "plots": {
+    "confusion_matrix": "/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/plots/confusion_matrix_val.png",
+    "roc_curve": "/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/plots/roc_curve_val.png",
+    "pr_curve": "/mnt/d/Breast-Cancer-GenAI/results/e1_densenet121/plots/pr_curve_val.png"
+  }
+}

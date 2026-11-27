@@ -1,0 +1,40 @@
+{
+  "experiment_name": "e1_densenet121_real_only",
+  "architecture": "densenet121",
+  "pretrained": true,
+  "dropout_rate": 0.2,
+  "train_split_path": "data/processed/splits/train_unique_images.csv",
+  "val_split_path": "data/processed/splits/val_unique_images.csv",
+  "test_split_path": "data/processed/splits/test_unique_images.csv",
+  "use_letterbox_cache": true,
+  "cache_dir": "data/processed/cache/letterbox_512",
+  "input_size": 512,
+  "normalization_mode": "imagenet",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "batch_size": 4,
+  "grad_accum_steps": 4,
+  "num_epochs": 20,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "scheduler_type": "cosine",
+  "early_stopping_patience": 5,
+  "early_stopping_metric": "roc_auc",
+  "use_pos_weight": true,
+  "use_amp": true,
+  "num_workers": 0,
+  "pin_memory": false,
+  "threshold_strategy": "youden_j",
+  "fixed_default_threshold": 0.5,
+  "gradcam_num_examples_per_group": 4,
+  "seed": 42,
+  "results_dir": "results/e1_densenet121"
+}

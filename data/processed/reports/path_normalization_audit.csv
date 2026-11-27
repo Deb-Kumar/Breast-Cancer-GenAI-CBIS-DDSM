@@ -1,0 +1,13 @@
+dataset_key,image_role,csv_records,legacy_exact_key_matches,series_uid_in_dicom_info,series_uid_in_meta_csv,series_uid_on_disk,records_with_embedded_newline,csv_dcm_filenames_summary
+mass_train,full_mammogram,1318,0,1318,1318,1318,0,{'000000.dcm': 1318}
+mass_train,cropped_image,1318,0,1318,1318,1318,0,{'000000.dcm': 1318}
+mass_train,roi_mask,1318,0,1318,1318,1318,1318,"{'000001.dcm': 1226, '000000.dcm': 92}"
+mass_test,full_mammogram,378,0,378,378,378,0,{'000000.dcm': 378}
+mass_test,cropped_image,378,0,378,378,378,0,{'000000.dcm': 378}
+mass_test,roi_mask,378,0,378,378,378,378,"{'000001.dcm': 367, '000000.dcm': 11}"
+calc_train,full_mammogram,1546,0,1546,1546,1546,0,{'000000.dcm': 1546}
+calc_train,cropped_image,1546,0,1545,1546,1545,1546,"{'000001.dcm': 1545, '000000.dcm': 1}"
+calc_train,roi_mask,1546,0,1545,1546,1545,0,{'000000.dcm': 1546}
+calc_test,full_mammogram,326,0,326,326,326,0,{'000000.dcm': 326}
+calc_test,cropped_image,326,0,326,326,326,326,{'000001.dcm': 326}
+calc_test,roi_mask,326,0,326,326,326,0,{'000000.dcm': 326}
